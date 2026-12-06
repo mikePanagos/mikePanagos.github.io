@@ -30,8 +30,8 @@ class DanceSquareGame {
         maxPartsPerTarget: 2,
         allowSplitFeet: false,
         allowHands: false,
-        startInterval: 2200,
-        endInterval: 1800,
+        startInterval: 3200,
+        endInterval: 2800,
         color: '#2ecc71'
       },
       medium: {
@@ -40,8 +40,8 @@ class DanceSquareGame {
         maxPartsPerTarget: 2,
         allowSplitFeet: true,
         allowHands: false,
-        startInterval: 2800,
-        endInterval: 2200,
+        startInterval: 3800,
+        endInterval: 3200,
         color: '#3498db'
       },
       hard: {
@@ -50,8 +50,8 @@ class DanceSquareGame {
         maxPartsPerTarget: 3,
         allowSplitFeet: true,
         allowHands: true,
-        startInterval: 2400,
-        endInterval: 1800,
+        startInterval: 3400,
+        endInterval: 2800,
         color: '#f1c40f'
       },
       expert: {
@@ -60,8 +60,8 @@ class DanceSquareGame {
         maxPartsPerTarget: 4,
         allowSplitFeet: true,
         allowHands: true,
-        startInterval: 2200,
-        endInterval: 1700,
+        startInterval: 3200,
+        endInterval: 2700,
         color: '#e74c3c'
       }
     };
@@ -143,10 +143,7 @@ class DanceSquareGame {
           ? ['left-foot', 'right-foot']
           : ['right-foot', 'left-foot'];
       }
-      // Single square: can be left, right, or both feet (pairs available, doesn't always have to split)
-      const choice = this.getRandomInt(0, 2);
-      if (choice === 0) return ['left-foot'];
-      if (choice === 1) return ['right-foot'];
+      // Single square: always both feet (young kids can't balance on one foot)
       return ['both-feet'];
     }
 
@@ -177,19 +174,13 @@ class DanceSquareGame {
     const bothFree = !used.leftFoot && !used.rightFoot;
 
     if (bothFree && remaining === 1) {
-      // Solo foot target — may use both-feet or a single foot
-      const choice = this.getRandomInt(0, 2);
-      if (choice === 0) {
-        used.leftFoot = used.rightFoot = true;
-        return 'both-feet';
-      }
-      const side = choice === 1 ? 'left' : 'right';
-      used[side === 'left' ? 'leftFoot' : 'rightFoot'] = true;
-      return `${side}-foot`;
+      // Solo foot target — always both feet (young kids can't balance on one foot)
+      used.leftFoot = used.rightFoot = true;
+      return 'both-feet';
     }
 
     if (bothFree && remaining === 2) {
-      // Two foot targets — must split into one left + one right
+      // Two foot targets — split into left + right so both feet are used
       const side = this.getRandomInt(0, 1) === 0 ? 'left' : 'right';
       used[side === 'left' ? 'leftFoot' : 'rightFoot'] = true;
       return `${side}-foot`;
@@ -205,7 +196,7 @@ class DanceSquareGame {
       return 'right-foot';
     }
 
-    return 'left-foot'; // fallback (should not happen)
+    return 'both-feet'; // fallback (should not happen)
   }
 
   // Assign a hand icon respecting what's still available and how many hand targets remain
@@ -213,6 +204,7 @@ class DanceSquareGame {
     const bothFree = !used.leftHand && !used.rightHand;
 
     if (bothFree && remaining === 1) {
+      // Solo hand target — single hand is fine (no balancing issue)
       const choice = this.getRandomInt(0, 2);
       if (choice === 0) {
         used.leftHand = used.rightHand = true;
