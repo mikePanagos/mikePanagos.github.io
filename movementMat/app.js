@@ -40,8 +40,8 @@ class DanceSquareGame {
         maxPartsPerTarget: 2,
         allowSplitFeet: true,
         allowHands: false,
-        startInterval: 2050,
-        endInterval: 1700,
+        startInterval: 2800,
+        endInterval: 2200,
         color: '#3498db'
       },
       hard: {
@@ -50,8 +50,8 @@ class DanceSquareGame {
         maxPartsPerTarget: 3,
         allowSplitFeet: true,
         allowHands: true,
-        startInterval: 1700,
-        endInterval: 1300,
+        startInterval: 2400,
+        endInterval: 1800,
         color: '#f1c40f'
       },
       expert: {
@@ -60,8 +60,8 @@ class DanceSquareGame {
         maxPartsPerTarget: 4,
         allowSplitFeet: true,
         allowHands: true,
-        startInterval: 1600,
-        endInterval: 1300,
+        startInterval: 2200,
+        endInterval: 1700,
         color: '#e74c3c'
       }
     };
@@ -756,7 +756,7 @@ class DanceSquareGame {
     this.stopMusic();
     this.clearAllTargets();
 
-    // Show game over modal
+    // Show game over modal briefly, then auto-restart
     this.elements.gameOverModal.hidden = false;
 
     // Reset controls
@@ -766,6 +766,12 @@ class DanceSquareGame {
     this.elements.modeBtns.forEach(btn => btn.disabled = false);
     this.elements.pauseBtn.textContent = 'Pause';
     this.elements.timerDisplay.classList.remove('warning');
+
+    // Auto-restart after a short pause (follow-along mode)
+    setTimeout(() => {
+      this.elements.gameOverModal.hidden = true;
+      this.startGame();
+    }, 3000);
   }
 
   clearIntervals() {

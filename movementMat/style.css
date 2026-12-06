@@ -447,22 +447,79 @@ body {
   }
 }
 
-/* Landscape mobile */
-@media (max-height: 500px) and (orientation: landscape) {
-  .app-container {
-    padding-top: 8px;
-    padding-bottom: 8px;
-    gap: 8px;
+/* Landscape mobile & Fire TV casting */
+@media (orientation: landscape) {
+  body {
+    align-items: center;
+    padding: 8px;
   }
 
-  .header { padding: 4px; }
-  .title { font-size: 1.25rem; }
-  .timer-display { font-size: 1.5rem; }
-  .mode-btn { padding: 6px 10px; }
-  .square-container { max-width: 280px; }
-  .legend { gap: 16px; padding: 4px 12px; }
-  .controls { gap: 8px; }
-  .btn { padding: 10px 16px; }
+  .app-container {
+    max-width: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 16px;
+    padding: 8px 16px;
+  }
+
+  .header {
+    width: auto;
+    flex: 1 1 100%;
+    justify-content: center;
+    gap: 24px;
+    padding: 4px 0;
+  }
+  .title { font-size: 1.3rem; }
+  .timer-display { font-size: 1.6rem; min-width: 50px; }
+
+  .mode-selector {
+    width: auto;
+    flex: 1 1 100%;
+  }
+  .mode-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    min-width: 60px;
+  }
+
+  .game-area {
+    flex-direction: row;
+    gap: 12px;
+    width: auto;
+  }
+
+  .square-container {
+    max-width: 50vh;
+    max-height: 50vh;
+    width: auto;
+    aspect-ratio: 1;
+  }
+
+  .legend {
+    flex-direction: column;
+    gap: 8px;
+    padding: 4px 8px;
+  }
+  .legend-item { font-size: 0.75rem; }
+  .legend-icon { width: 20px; height: 20px; }
+
+  .controls {
+    width: auto;
+    flex: 1 1 100%;
+    gap: 8px;
+  }
+  .btn {
+    min-width: 70px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+
+  .body-part-img {
+    width: 50%;
+    height: 50%;
+  }
 }
 
 /* Reduce motion */
