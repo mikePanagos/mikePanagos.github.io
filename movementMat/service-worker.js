@@ -1,26 +1,26 @@
 const CACHE_NAME = 'dance-square-v1';
 const ASSETS_TO_CACHE = [
-  '/',
-  '/index.html',
-  '/style.css',
-  '/app.js',
-  '/manifest.json',
-  '/icon.svg',
-  '/icon-72.png',
-  '/icon-96.png',
-  '/icon-128.png',
-  '/icon-144.png',
-  '/icon-152.png',
-  '/icon-192.png',
-  '/icon-384.png',
-  '/icon-512.png',
+  '/movementMat/',
+  '/movementMat/index.html',
+  '/movementMat/style.css',
+  '/movementMat/app.js',
+  '/movementMat/manifest.json',
+  '/movementMat/icon.svg',
+  '/movementMat/icon-72.png',
+  '/movementMat/icon-96.png',
+  '/movementMat/icon-128.png',
+  '/movementMat/icon-144.png',
+  '/movementMat/icon-152.png',
+  '/movementMat/icon-192.png',
+  '/movementMat/icon-384.png',
+  '/movementMat/icon-512.png',
   // Body-part icons for game display
-  '/pngs/both-feet.png',
-  '/pngs/both-hands.png',
-  '/pngs/left-foot.png',
-  '/pngs/right-foot.png',
-  '/pngs/left-hand.png',
-  '/pngs/right-hand.png'
+  '/movementMat/pngs/both-feet.png',
+  '/movementMat/pngs/both-hands.png',
+  '/movementMat/pngs/left-foot.png',
+  '/movementMat/pngs/right-foot.png',
+  '/movementMat/pngs/left-hand.png',
+  '/movementMat/pngs/right-hand.png'
 ];
 
 /**
@@ -125,7 +125,7 @@ self.addEventListener('fetch', (event) => {
         // Offline fallback for navigation requests
         if (event.request.mode === 'navigate') {
           const fallbackCache = await openCache();
-          const fallback = await fallbackCache.match('/index.html');
+          const fallback = await fallbackCache.match('/movementMat/index.html');
           if (fallback) return fallback;
         }
         return new Response('Offline', {

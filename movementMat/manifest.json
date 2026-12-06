@@ -1,9 +1,9 @@
 {
-  "id": "/",
+  "id": "/movementMat/",
   "name": "Dance Square",
   "short_name": "DanceSquare",
   "description": "Rhythm game with colored squares - tap the highlighted squares with your feet and hands!",
-  "start_url": "/",
+  "start_url": "/movementMat/",
   "display": "standalone",
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "background_color": "#1a1a2e",
@@ -88,14 +88,14 @@
       "name": "Easy Mode",
       "short_name": "Easy",
       "description": "Start easy mode - both feet in one square",
-      "url": "/?mode=easy",
+      "url": "/movementMat/?mode=easy",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Expert Mode",
       "short_name": "Expert",
       "description": "Start expert mode - feet and hands",
-      "url": "/?mode=expert",
+      "url": "/movementMat/?mode=expert",
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     }
   ],
