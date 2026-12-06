@@ -446,7 +446,7 @@ body {
 }
 
 /* Landscape mobile & Fire TV casting */
-@media (orientation: landscape) {
+@media (orientation: landscape), (min-aspect-ratio: 1/1) {
   body {
     align-items: center;
     padding: 8px;
