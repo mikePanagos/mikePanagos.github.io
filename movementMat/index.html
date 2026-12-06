@@ -114,6 +114,16 @@
       screen.orientation.unlock();
     }
 
+    // Detect landscape by viewport dimensions and toggle class
+    function updateOrientation() {
+      document.body.classList.toggle('landscape', window.innerWidth > window.innerHeight);
+    }
+    window.addEventListener('resize', updateOrientation);
+    window.addEventListener('orientationchange', function() {
+      setTimeout(updateOrientation, 150);
+    });
+    updateOrientation();
+
     // PWA install prompt
     let deferredPrompt;
     const isIOS = /iPad|iPhone|iPod/.test(navigator.platform) ||

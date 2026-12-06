@@ -446,122 +446,107 @@ body {
 }
 
 /* Landscape mobile & Fire TV casting */
-@media (orientation: landscape), (min-aspect-ratio: 1/1) {
-  body {
-    align-items: center;
-    padding: 8px;
-  }
+body.landscape {
+  align-items: center;
+  padding: 8px;
+}
 
-  .app-container {
-    max-width: 100%;
-    display: grid;
-    grid-template-columns: 3fr 1fr;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 6px 16px;
-    padding: 8px 16px;
-    height: 100vh;
-    align-items: start;
-  }
+body.landscape .app-container {
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  grid-template-rows: auto auto 1fr auto;
+  gap: 6px 16px;
+  padding: 8px 16px;
+  height: 100vh;
+  align-items: start;
+}
 
-  /* Left column: squares only, spans all rows */
-  .game-area {
-    grid-column: 1;
-    grid-row: 1 / -1;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    height: 100%;
-  }
+body.landscape .game-area {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 100%;
+}
 
-  .square-container {
-    max-width: 70vh;
-    max-height: 70vh;
-    width: 100%;
-    aspect-ratio: 1;
-  }
+body.landscape .square-container {
+  max-width: 70vh;
+  max-height: 70vh;
+  width: 100%;
+  aspect-ratio: 1;
+}
 
-  /* Right column items stacked vertically */
-  .header {
-    grid-column: 2;
-    grid-row: 1;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    padding: 4px 0 0 0;
-    width: 100%;
-  }
-  .title { font-size: 1.1rem; text-align: center; }
+body.landscape .header {
+  grid-column: 2;
+  grid-row: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 0 0 0;
+  width: 100%;
+}
+body.landscape .title { font-size: 1.1rem; text-align: center; }
 
-  .timer-display {
-    grid-column: 2;
-    grid-row: 2;
-    font-size: 2rem;
-    text-align: center;
-    min-width: auto;
-    width: 100%;
-    justify-self: center;
-  }
+body.landscape .timer-display {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: 2rem;
+  text-align: center;
+  min-width: auto;
+  width: 100%;
+  justify-self: center;
+}
 
-  .mode-selector {
-    grid-column: 2;
-    grid-row: 3;
-    flex-wrap: wrap;
-    gap: 6px;
-    width: 100%;
-  }
-  .mode-btn {
-    padding: 8px 10px;
-    font-size: 0.75rem;
-    min-width: 55px;
-    flex: 1;
-  }
+body.landscape .mode-selector {
+  grid-column: 2;
+  grid-row: 3;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+body.landscape .mode-btn {
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  min-width: 55px;
+  flex: 1;
+}
 
-  .controls {
-    grid-column: 2;
-    grid-row: 4;
-    flex-direction: column;
-    width: 100%;
-    gap: 10px;
-    align-items: stretch;
-    padding: 0 4px;
-  }
-  .btn {
-    min-width: 0;
-    padding: 18px 12px;
-    font-size: 1rem;
-    flex: none;
-  }
+body.landscape .controls {
+  grid-column: 2;
+  grid-row: 4;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+  align-items: stretch;
+  padding: 0 4px;
+}
+body.landscape .btn {
+  min-width: 0;
+  padding: 18px 12px;
+  font-size: 1rem;
+  flex: none;
+}
 
-  .legend {
-    grid-column: 2;
-    grid-row: 5;
-    flex-direction: row;
-    gap: 12px;
-    padding: 4px;
-    justify-content: center;
-    align-self: end;
-  }
-  .legend-item { font-size: 0.7rem; }
-  .legend-icon { width: 18px; height: 18px; }
+body.landscape .legend {
+  grid-column: 2;
+  grid-row: 5;
+  flex-direction: row;
+  gap: 12px;
+  padding: 4px;
+  justify-content: center;
+  align-self: end;
+}
+body.landscape .legend-item { font-size: 0.7rem; }
+body.landscape .legend-icon { width: 18px; height: 18px; }
 
-  .body-part-img {
-    width: 50%;
-    height: 50%;
-  }
-  .btn {
-    min-width: 100px;
-    padding: 14px 20px;
-    font-size: 0.95rem;
-    flex: none;
-  }
-
-  .body-part-img {
-    width: 50%;
-    height: 50%;
-  }
+body.landscape .body-part-img {
+  width: 50%;
+  height: 50%;
 }
 
 /* Reduce motion */
