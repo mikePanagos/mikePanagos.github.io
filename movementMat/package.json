@@ -1,0 +1,20 @@
+{
+  "name": "dancesquare",
+  "version": "1.0.0",
+  "description": "Dance Square - A rhythm game with colored squares and body parts",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "start": "npx serve . -l 3000",
+    "dev:ssl": "npx serve . -l 3443 --ssl-cert certs/cert.pem --ssl-key certs/key.pem"
+  },
+  "devDependencies": {
+    "serve": "^14.2.0",
+    "sharp": "^0.35.6"
+  },
+  "dependencies": {
+    "puppeteer": "^26.0.0"
+  }
+}

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#2c3e50">
+  <meta name="description" content="Dance Square - Rhythm game with colored squares">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Dance Square">
+  <title>Dance Square</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="icon-512.png">
+  <link rel="apple-touch-startup-image" href="icon-512.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <h1 class="title">Dance Square</h1>
+      <div class="timer-display" id="timerDisplay">45</div>
+    </header>
+
+    <!-- Mode Selector -->
+    <div class="mode-selector" id="modeSelector">
+      <button class="mode-btn active" data-mode="easy">Easy</button>
+      <button class="mode-btn" data-mode="medium">Medium</button>
+      <button class="mode-btn" data-mode="hard">Hard</button>
+      <button class="mode-btn" data-mode="expert">Expert</button>
+    </div>
+
+    <!-- Game Board -->
+    <main class="game-area">
+      <div class="square-container" id="squareContainer">
+        <div class="square yellow" data-color="yellow" data-index="0">
+          <div class="highlight-overlay"></div>
+          <div class="body-part-indicator"></div>
+          <img class="body-part-img" src="" alt="" hidden>
+        </div>
+        <div class="square blue" data-color="blue" data-index="1">
+          <div class="highlight-overlay"></div>
+          <div class="body-part-indicator"></div>
+          <img class="body-part-img" src="" alt="" hidden>
+        </div>
+        <div class="square green" data-color="green" data-index="2">
+          <div class="highlight-overlay"></div>
+          <div class="body-part-indicator"></div>
+          <img class="body-part-img" src="" alt="" hidden>
+        </div>
+        <div class="square red" data-color="red" data-index="3">
+          <div class="highlight-overlay"></div>
+          <div class="body-part-indicator"></div>
+          <img class="body-part-img" src="" alt="" hidden>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="legend" id="legend">
+        <div class="legend-item">
+          <span class="legend-icon foot"></span>
+          <span>Foot</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-icon hand"></span>
+          <span>Hand</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Controls -->
+    <div class="controls">
+      <button class="btn btn-primary" id="startBtn">Start Game</button>
+      <button class="btn btn-secondary" id="pauseBtn" disabled>Pause</button>
+      <button class="btn btn-danger" id="stopBtn" disabled>Stop</button>
+    </div>
+
+
+
+    <!-- Game Over Modal -->
+    <div class="modal" id="gameOverModal" hidden>
+      <div class="modal-content">
+        <h2>Time's Up!</h2>
+        <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+      </div>
+    </div>
+
+    <!-- Install Prompt -->
+    <div class="install-banner" id="installBanner" hidden>
+      <p id="installMessage">Install Dance Square on your phone for offline play!</p>
+      <button class="btn btn-primary" id="installBtn">Install</button>
+      <button class="btn btn-secondary" id="iOsHelpBtn">How to install on iPhone</button>
+      <button class="btn btn-ghost" id="dismissInstallBtn">Later</button>
+      <p class="ios-instructions" id="iosInstructions" hidden>
+        ▶ On iPhone: Open Safari, tap the Share icon (square with arrow), scroll down and tap
+        <strong>"Add to Home Screen"</strong>. Then open from your home screen for full PWA mode.
+      </p>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(reg => console.log('SW registered:', reg.scope))
+          .catch(err => console.log('SW registration failed:', err));
+      });
+    }
+
+    // PWA install prompt
+    let deferredPrompt;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.platform) ||
+                  /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+    // On Android Chrome: native install prompt
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').hidden = false;
+      document.getElementById('installMessage').textContent =
+        'Install Dance Square on your phone for offline play!';
+      document.getElementById('installBtn').hidden = false;
+      document.getElementById('iOsHelpBtn').hidden = true;
+      document.getElementById('iosInstructions').hidden = true;
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') {
+          document.getElementById('installBanner').hidden = true;
+        }
+        deferredPrompt = null;
+      }
+    });
+
+    // iOS fallback: show manual instructions since Safari has no install API
+    document.getElementById('iOsHelpBtn').addEventListener('click', () => {
+      document.getElementById('iosInstructions').hidden =
+        !document.getElementById('iosInstructions').hidden;
+    });
+
+    document.getElementById('dismissInstallBtn').addEventListener('click', () => {
+      document.getElementById('installBanner').hidden = true;
+    });
+
+    // Show install banner on iOS after a brief delay (no beforeinstallprompt on iOS)
+    if (isIOS) {
+      setTimeout(() => {
+        document.getElementById('installBanner').hidden = false;
+        document.getElementById('installMessage').textContent =
+          'Add Dance Square to your iPhone home screen for full PWA mode!';
+        document.getElementById('installBtn').hidden = true;
+        document.getElementById('iOsHelpBtn').hidden = false;
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
