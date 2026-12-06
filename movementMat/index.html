@@ -109,6 +109,11 @@
       });
     }
 
+    // Allow both portrait and landscape orientations
+    if (screen.orientation && screen.orientation.unlock) {
+      screen.orientation.unlock();
+    }
+
     // PWA install prompt
     let deferredPrompt;
     const isIOS = /iPad|iPhone|iPod/.test(navigator.platform) ||

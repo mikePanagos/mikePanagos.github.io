@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dance-square-v1';
+const CACHE_NAME = 'dance-square-v2';
 const ASSETS_TO_CACHE = [
   '/movementMat/',
   '/movementMat/index.html',
