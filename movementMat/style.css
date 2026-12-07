@@ -280,6 +280,39 @@ body {
 }
 
 /* Controls */
+.show-time-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.show-time-row label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.show-time-row input {
+  width: 70px;
+  padding: 6px 10px;
+  border: 2px solid var(--bg-light);
+  border-radius: 8px;
+  background: var(--bg-light);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.show-time-row input:focus {
+  border-color: var(--accent);
+}
+
 .controls {
   display: flex;
   gap: 12px;

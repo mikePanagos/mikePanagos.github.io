@@ -22,9 +22,9 @@ class DanceSquareGame {
     this.musicGain = null;
     this.beatInterval = null;
 
-    // Target timing: each suggestion shows for 5s, then 3s gap with nothing
-    this.targetShowDuration = 5000;
-    this.gapDuration = 3000;
+    // Target timing: each suggestion shows for 3.5s by default, then 3s gap with nothing
+    this.targetShowDuration = 3500;
+    this.gapDuration = 1500;
     this.isInGap = false;
     this.gapTimer = null;
 
@@ -83,7 +83,8 @@ class DanceSquareGame {
       stopBtn: document.getElementById('stopBtn'),
       gameOverModal: document.getElementById('gameOverModal'),
       playAgainBtn: document.getElementById('playAgainBtn'),
-      legend: document.getElementById('legend')
+      legend: document.getElementById('legend'),
+      showTimeInput: document.getElementById('showTimeInput')
     };
 
     // Preload images
@@ -326,6 +327,15 @@ class DanceSquareGame {
 
   startGame() {
     if (this.isPlaying) return;
+
+    // Read the user's show time from the input (in seconds, convert to ms)
+    const inputVal = parseFloat(this.elements.showTimeInput.value);
+    if (!isNaN(inputVal) && inputVal > 0) {
+      this.targetShowDuration = Math.round(inputVal * 1000);
+    } else {
+      this.targetShowDuration = 3500;
+      this.elements.showTimeInput.value = '3.5';
+    }
 
     this.isPlaying = true;
     this.isPaused = false;
