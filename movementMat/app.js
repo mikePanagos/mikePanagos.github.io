@@ -22,6 +22,12 @@ class DanceSquareGame {
     this.musicGain = null;
     this.beatInterval = null;
 
+    // Target timing: each suggestion shows for 5s, then 3s gap with nothing
+    this.targetShowDuration = 5000;
+    this.gapDuration = 3000;
+    this.isInGap = false;
+    this.gapTimer = null;
+
     // Mode configurations
     this.modes = {
       easy: {
@@ -31,7 +37,7 @@ class DanceSquareGame {
         allowSplitFeet: false,
         allowHands: false,
         startInterval: 3200,
-        endInterval: 2800,
+        endInterval: 3200,
         color: '#2ecc71'
       },
       medium: {
@@ -40,7 +46,7 @@ class DanceSquareGame {
         maxPartsPerTarget: 2,
         allowSplitFeet: true,
         allowHands: false,
-        startInterval: 3800,
+        startInterval: 3200,
         endInterval: 3200,
         color: '#3498db'
       },
@@ -50,8 +56,8 @@ class DanceSquareGame {
         maxPartsPerTarget: 3,
         allowSplitFeet: true,
         allowHands: true,
-        startInterval: 3400,
-        endInterval: 2800,
+        startInterval: 3200,
+        endInterval: 3200,
         color: '#f1c40f'
       },
       expert: {
@@ -61,7 +67,7 @@ class DanceSquareGame {
         allowSplitFeet: true,
         allowHands: true,
         startInterval: 3200,
-        endInterval: 2700,
+        endInterval: 3200,
         color: '#e74c3c'
       }
     };
@@ -333,6 +339,7 @@ class DanceSquareGame {
       'both-feet': null,
       'both-hands': null
     };
+    this.isInGap = false;
 
     this.elements.gameOverModal.hidden = true;
     this.elements.startBtn.disabled = true;
@@ -340,10 +347,11 @@ class DanceSquareGame {
     this.elements.stopBtn.disabled = false;
     this.elements.modeBtns.forEach(btn => btn.disabled = true);
 
+    this.updateTimerDisplay();
     this.startTimer();
     this.startTargetGeneration();
-    this.startMusic();
     this.generateTarget();
+    this.startMusic();
   }
 
   stopGame() {
@@ -352,6 +360,7 @@ class DanceSquareGame {
     this.clearIntervals();
     this.stopMusic();
     this.clearAllTargets();
+    this.isInGap = false;
 
     this.elements.startBtn.disabled = false;
     this.elements.pauseBtn.disabled = true;
@@ -410,17 +419,14 @@ class DanceSquareGame {
     }
   }
 
-  // Target generation — uses setTimeout so the interval changes as the game speeds up
+  // Target generation — each target shows for 5s, then 3s gap with nothing
   startTargetGeneration() {
     this.scheduleNextTarget();
   }
 
   getCurrentInterval(config) {
-    // Linearly interpolate from startInterval (slower) to endInterval (faster)
-    // based on how much time has elapsed
-    const elapsed = 45 - this.timeLeft;
-    const fraction = elapsed / 45;
-    return Math.round(config.startInterval - (config.startInterval - config.endInterval) * fraction);
+    // All modes use the same timing: 5s show + 3s gap = 8000ms between targets
+    return this.targetShowDuration + this.gapDuration;
   }
 
   scheduleNextTarget() {
@@ -517,13 +523,13 @@ class DanceSquareGame {
     this.showTargets(targets);
     this.currentTargets = targets;
 
-    // Auto-clear after duration (based on the interval that generated this target)
-    const clearDelay = (currentInterval || 2000) * 0.85;
+    // Auto-clear after 5 seconds — target stays visible that long
     setTimeout(() => {
       if (this.currentTargets === targets) {
         this.clearAllTargets();
+        // Nothing highlighted for the remaining 3s gap until next target
       }
-    }, clearDelay);
+    }, this.targetShowDuration);
   }
 
   showTargets(targets) {
@@ -748,7 +754,7 @@ class DanceSquareGame {
     this.stopMusic();
     this.clearAllTargets();
 
-    // Show game over modal briefly, then auto-restart
+    // Show game over modal
     this.elements.gameOverModal.hidden = false;
 
     // Reset controls
@@ -758,8 +764,9 @@ class DanceSquareGame {
     this.elements.modeBtns.forEach(btn => btn.disabled = false);
     this.elements.pauseBtn.textContent = 'Pause';
     this.elements.timerDisplay.classList.remove('warning');
+    this.elements.timerDisplay.textContent = 'Done!';
 
-    // Auto-restart after a short pause (follow-along mode)
+    // Auto-restart after a short pause
     setTimeout(() => {
       this.elements.gameOverModal.hidden = true;
       this.startGame();
