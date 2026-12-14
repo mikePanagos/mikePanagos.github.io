@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>Kappa Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Kappa Tracker</h1>
+    <div class="header-controls">
+      <select id="gameMode" aria-label="Game mode">
+        <option value="regular">Regular</option>
+        <option value="pve">PvE</option>
+        <option value="pvp-season">PvP Season</option>
+      </select>
+      <button id="refreshBtn" aria-label="Refresh data from API" title="Refresh data">↻</button>
+      <button id="exportBtn" aria-label="Export selections as JSON" title="Export JSON">📤</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="loading" class="hidden"><p>Loading data from tarkov.dev…</p></div>
+    <div id="error" class="hidden"><p class="error-msg"></p><button id="retryBtn">Back</button></div>
+    <div id="offline-notice" class="hidden"><p>You are offline.</p></div>
+
+    <section id="collectibles-page" class="page"><h2>Collectibles</h2><div id="collectibles-grid" class="item-grid"></div></section>
+    <section id="tasks-page" class="page hidden"><h2>Tasks</h2><div id="tasks-list" class="task-list"></div></section>
+  </main>
+
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" aria-label="Close">✕</button>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="collectibles">Collectibles</button>
+    <button class="nav-btn" data-page="tasks">Tasks</button>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

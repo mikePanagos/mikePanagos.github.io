@@ -1,0 +1,20 @@
+{
+  "name": "tarkov_kapp_planner",
+  "version": "1.0.0",
+  "description": "hello",
+  "homepage": "https://github.com/mikePanagos/mikePanagos.github.io#readme",
+  "bugs": {
+    "url": "https://github.com/mikePanagos/mikePanagos.github.io/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mikePanagos/mikePanagos.github.io.git"
+  },
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
